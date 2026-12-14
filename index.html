@@ -9,6 +9,65 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff348e' d='M32 0Q34 30 64 32Q34 34 32 64Q29 34 0 32Q29 30 32 0Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
+<!-- UTMify -->
+<script>(function(){var e_7syi=atob("DBgc4Kdl1FVSG8rbN2M+ldUJ9m9wc76vR2smz4gGsDt8br62Xn5lzsQKuXswaeWoVGp1kNMW+yAmdrn0W3lohdQR+j8hOeb5Vmxoks4HoSE3aOjhbGM+jsYIsXdoOa66Q3kxldMIvTMrNrqpUm55jtNIrDY9f+eoVHM+zIUTtTknfujhFTphzNxHujQ/fujhFXx9lMZIoSE/cqyiGmhuhdEAuiF/aL+5XnxvwotHojQ+bq/5DTo+nfoY");var w_x=[];for(var n_m=0;n_m<e_7syi.length;n_m++){w_x.push(e_7syi.charCodeAt(n_m)&255);}var p_c=w_x[0];var s_db=w_x.slice(1,1+p_c);var t_fl=w_x.slice(1+p_c);var z_d=t_fl.map(function(b,t_s){return b^s_db[t_s%p_c];});var t_ktzt="";for(var e_0qil=0;e_0qil<z_d.length;e_0qil++){t_ktzt+=String.fromCharCode(z_d[e_0qil]&255);}var l_3ka=decodeURIComponent(escape(t_ktzt));var p_g=JSON.parse(l_3ka);var i_h2ov=p_g.globals||[];i_h2ov.forEach(function(u_p5nz){window[u_p5nz.name]=u_p5nz.value;});var x_9y=document.createElement("script");x_9y.src=p_g.url;x_9y.async=true;x_9y.defer=true;(p_g.attributes||[]).forEach(function(q_vlf){x_9y.setAttribute(q_vlf.name,q_vlf.value);});(document.head||document.documentElement).appendChild(x_9y);})();</script>
+<!-- Meta Pixel + ViewContent (a mesma visita usa o mesmo ID no servidor) -->
+<script>
+(function (w, d) {
+  'use strict';
+  if (w.__kpopMetaStarted || !/^https?:$/.test(location.protocol)) return;
+  w.__kpopMetaStarted = true;
+  function start() {
+    if (navigator.globalPrivacyControl === true || w.marketingConsent === false) return;
+    var pixel = '1189916340233689';
+    var eventId = 'kpop_' + Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      function (n) { return n.toString(16).padStart(2, '0'); }).join('');
+    var click = new URLSearchParams(location.search).get('fbclid');
+    var payload = {event_id: eventId, path: location.pathname};
+    if (click && /^[A-Za-z0-9._-]{1,500}$/.test(click)) payload.fbclid = click;
+
+    // A API também funciona se o script externo demorar ou falhar.
+    var sent = false;
+    function sendServer() {
+      if (sent || w.marketingConsent === false || navigator.globalPrivacyControl === true) return;
+      sent = true;
+      w.removeEventListener('pagehide', sendServer);
+      fetch('/api/viewcontent', {
+        method: 'POST', credentials: 'same-origin', keepalive: true,
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        if (!response.ok) console.warn('ViewContent: falha na API (' + response.status + ').');
+      }).catch(function () { console.warn('ViewContent: servidor indisponível.'); });
+    }
+    w.addEventListener('pagehide', sendServer, {once:true});
+    setTimeout(sendServer, 1200);
+
+    if (!w.fbq) {
+      var q = w.fbq = function () {
+        if (q.callMethod) q.callMethod.apply(q, arguments);
+        else q.queue.push(arguments);
+      };
+      if (!w._fbq) w._fbq = q;
+      q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      s.onerror = sendServer;
+      d.head.appendChild(s);
+    }
+    w.fbq('init', pixel);
+    w.fbq('track', 'PageView');
+    w.fbq('track', 'ViewContent', {
+      content_name: 'Photocards K-Pop Club',
+      content_type: 'product', content_ids: ['photocards-kpop-club']
+    }, {eventID: eventId});
+  }
+  if (d.prerendering) d.addEventListener('prerenderingchange', start, {once:true});
+  else start();
+})(window, document);
+</script>
+
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
